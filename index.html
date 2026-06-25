@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexa Laundry | Premium Wash, Fold & Dry Cleaning — Miami</title>
+<style>
+  :root{
+    --navy:#0B2545;
+    --deep-blue:#13315C;
+    --petrol:#1B5299;
+    --sky:#5DA9E9;
+    --ice:#EAF4FF;
+    --paper:#FBFDFF;
+    --ink:#0B2545;
+    --muted:#5C7591;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:Georgia,'Times New Roman',serif;
+    font-weight:600;
+    letter-spacing:.2px;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,37,69,.97);
+    backdrop-filter:blur(6px);
+    color:#fff;
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:1140px;margin:0 auto;
+  }
+  .logo{
+    font-family:Georgia,serif;font-size:1.4rem;font-weight:700;letter-spacing:.5px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo-mark{
+    width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,var(--sky),var(--petrol));
+    display:inline-block;position:relative;flex:none;
+  }
+  .logo-mark::after{
+    content:"";position:absolute;inset:7px;
+    border:2px solid #fff;border-radius:50%;border-top-color:transparent;
+    transform:rotate(45deg);
+  }
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav ul a{text-decoration:none;font-size:.92rem;letter-spacing:.3px;opacity:.9;transition:opacity .2s;}
+  nav ul a:hover{opacity:1;text-decoration:underline;}
+  .nav-cta{
+    background:var(--sky);color:var(--navy);padding:10px 20px;border-radius:30px;
+    font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap;
+  }
+  .menu-toggle{display:none;}
+
+  /* Hero */
+  .hero{
+    background:radial-gradient(ellipse at top right, var(--petrol) 0%, var(--navy) 55%, #061a33 100%);
+    color:#fff;padding:100px 24px 120px;position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.12);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-40px;top:-40px;width:340px;height:340px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.1);
+  }
+  .hero-inner{max-width:1140px;margin:0 auto;position:relative;z-index:2;}
+  .eyebrow{
+    display:inline-block;text-transform:uppercase;font-size:.78rem;letter-spacing:2.5px;
+    color:var(--sky);margin-bottom:18px;font-weight:600;
+  }
+  .hero h1{font-size:3.2rem;max-width:680px;line-height:1.15;color:#fff;}
+  .hero p.lead{margin-top:22px;font-size:1.15rem;color:#CFE3F7;max-width:560px;}
+  .hero-actions{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:14px 30px;border-radius:30px;font-weight:600;font-size:.95rem;
+    text-decoration:none;transition:transform .2s,box-shadow .2s;
+  }
+  .btn-primary{background:var(--sky);color:var(--navy);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(93,169,233,.35);}
+  .btn-outline{border:1px solid rgba(255,255,255,.4);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,.08);}
+
+  .hero-strip{
+    margin-top:64px;display:flex;gap:48px;flex-wrap:wrap;
+    border-top:1px solid rgba(255,255,255,.15);padding-top:28px;
+  }
+  .hero-strip div strong{display:block;font-size:1.6rem;font-family:Georgia,serif;color:#fff;}
+  .hero-strip div span{font-size:.82rem;color:#A9C7E6;letter-spacing:.3px;}
+
+  /* Sections */
+  section{padding:88px 24px;}
+  .section-head{max-width:620px;margin:0 auto 50px;text-align:center;}
+  .section-head .eyebrow{color:var(--petrol);}
+  .section-head h2{font-size:2.2rem;color:var(--navy);}
+  .section-head p{color:var(--muted);margin-top:14px;font-size:1.02rem;}
+
+  /* Services */
+  .services{background:var(--ice);}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1140px;margin:0 auto;}
+  .service-card{
+    background:#fff;border-radius:14px;padding:32px 26px;
+    border:1px solid #DCEBFA;transition:transform .25s,box-shadow .25s;
+  }
+  .service-card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(11,37,69,.1);}
+  .service-icon{
+    width:48px;height:48px;border-radius:12px;background:var(--petrol);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;margin-bottom:18px;
+  }
+  .service-card h3{font-size:1.1rem;color:var(--navy);margin-bottom:8px;}
+  .service-card p{color:var(--muted);font-size:.92rem;}
+
+  /* About / Operations — non-clickable, plain heading + text */
+  .info-block{max-width:1140px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  .info-item h3{
+    font-size:1.4rem;color:var(--navy);margin-bottom:16px;
+    border-bottom:2px solid var(--sky);display:inline-block;padding-bottom:6px;
+    pointer-events:none;cursor:default;
+  }
+  .info-item p{color:var(--muted);font-size:1rem;}
+  .info-item ul{margin-top:14px;color:var(--muted);padding-left:18px;font-size:.95rem;}
+  .info-item li{margin-bottom:6px;}
+
+  /* Testimonials */
+  .testimonials{background:var(--navy);color:#fff;}
+  .testimonials .section-head h2{color:#fff;}
+  .testimonials .section-head p{color:#A9C7E6;}
+  .testimonials .eyebrow{color:var(--sky);}
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1140px;margin:0 auto;}
+  .t-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:14px;padding:28px;
+  }
+  .t-card .stars{color:var(--sky);margin-bottom:14px;letter-spacing:2px;}
+  .t-card p.quote{font-size:.96rem;color:#DCEBFA;margin-bottom:18px;}
+  .t-author{display:flex;align-items:center;gap:12px;}
+  .t-avatar{
+    width:38px;height:38px;border-radius:50%;background:var(--sky);
+    display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700;font-size:.85rem;
+  }
+  .t-author strong{display:block;font-size:.9rem;color:#fff;}
+  .t-author span{font-size:.78rem;color:#A9C7E6;}
+
+  /* Process band */
+  .process{background:var(--ice);}
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1140px;margin:0 auto;}
+  .process-step{text-align:center;padding:0 10px;}
+  .process-num{
+    width:54px;height:54px;border-radius:50%;border:2px solid var(--petrol);color:var(--petrol);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-family:Georgia,serif;font-weight:700;
+  }
+  .process-step h3{font-size:1rem;color:var(--navy);margin-bottom:6px;}
+  .process-step p{font-size:.88rem;color:var(--muted);}
+
+  /* Contact */
+  .contact{background:linear-gradient(135deg,var(--deep-blue),var(--navy));color:#fff;}
+  .contact .section-head h2{color:#fff;}
+  .contact .section-head p{color:#A9C7E6;}
+  .contact .eyebrow{color:var(--sky);}
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;max-width:1140px;margin:0 auto;align-items:start;}
+  .contact-cards{display:flex;flex-direction:column;gap:18px;}
+  .contact-card{
+    display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:20px 22px;
+    text-decoration:none;color:#fff;transition:background .2s,transform .2s;
+  }
+  .contact-card:hover{background:rgba(255,255,255,.13);transform:translateX(4px);}
+  .contact-card .icon{
+    width:46px;height:46px;border-radius:12px;background:var(--sky);color:var(--navy);
+    display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex:none;
+  }
+  .contact-card strong{display:block;font-size:.95rem;}
+  .contact-card span{font-size:.85rem;color:#CFE3F7;}
+  .contact-card.static{cursor:default;}
+  .contact-card.static:hover{transform:none;background:rgba(255,255,255,.07);}
+
+  .hours-box{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;padding:28px;
+  }
+  .hours-box h3{font-size:1.1rem;margin-bottom:18px;color:#fff;}
+  .hours-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.9rem;color:#DCEBFA;}
+  .hours-row:last-child{border-bottom:none;}
+
+  .stats-band{background:var(--ice);border-top:1px solid #DCEBFA;}
+
+  footer{
+    background:#061a33;color:#7C97B8;text-align:center;padding:32px 24px;font-size:.85rem;
+  }
+  footer a{color:#5DA9E9;text-decoration:none;}
+
+  @media(max-width:980px){
+    .grid-4{grid-template-columns:repeat(2,1fr);}
+    .info-block{grid-template-columns:1fr;gap:36px;}
+    .t-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:repeat(2,1fr);gap:32px;}
+    .contact-grid{grid-template-columns:1fr;}
+    nav ul{display:none;}
+    .menu-toggle{display:block;background:none;border:none;color:#fff;font-size:1.4rem;cursor:pointer;}
+    .hero h1{font-size:2.3rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="logo-mark"></span> Nexa Laundry</div>
+    <nav><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a class="nav-cta" href="#contact">Book a Pickup</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Laundry day, handled — without you lifting a finger.</h1>
+    <p class="lead">Nexa Laundry blends hotel-grade care with neighborhood convenience. Drop it off, schedule a pickup, or let us manage your business linens — Miami trusts Nexa to bring it back fresher than it left.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#contact">Schedule a Pickup</a>
+      <a class="btn btn-outline" href="#services">View Services</a>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="section-head">
+    <span class="eyebrow">What We Do</span>
+    <h2>Services built around your schedule</h2>
+    <p>From everyday loads to delicate garments and commercial contracts, every order is sorted, treated, and finished by hand.</p>
+  </div>
+  <div class="grid-4">
+    <div class="service-card">
+      <div class="service-icon">⚙</div>
+      <h3>Wash & Fold</h3>
+      <p>Everyday laundry washed, dried, and neatly folded by weight — ready the next day.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <h3>Dry Cleaning</h3>
+      <p>Suits, dresses, and delicates cleaned with garment-safe solvents and pressed to finish.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⇄</div>
+      <h3>Pickup & Delivery</h3>
+      <p>Free door-to-door service across Miami. Schedule once, we handle the rest on autopilot.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">▣</div>
+      <h3>Commercial Accounts</h3>
+      <p>Linen and uniform programs for hotels, salons, gyms, and restaurants — billed monthly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head">
+    <span class="eyebrow">Who We Are</span>
+    <h2>About Nexa & how we operate</h2>
+  </div>
+  <div class="info-block">
+    <div class="info-item">
+      <h3>About Us</h3>
+      <p>Nexa Laundry started with a simple frustration: laundry takes too much time away from things that matter. Based in Miami, our team built a service around real schedules — early drop-offs, evening pickups, and same-week turnaround for households and businesses alike. Every order passes through a dedicated quality check before it's returned, and we use fragrance options and detergent strength that you choose, not the other way around.</p>
+    </div>
+    <div class="info-item">
+      <h3>Our Operations</h3>
+      <p>Orders move through four stages: intake & sorting, wash or dry-clean treatment, quality press & fold, and route-based delivery. We operate seven days a week with two delivery routes covering greater Miami.</p>
+      <ul>
+        <li>Standard turnaround: 24–48 hours</li>
+        <li>Rush service available same-day</li>
+        <li>Eco-friendly detergent options on every order</li>
+        <li>Commercial pickup routes run daily, Mon–Sat</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="section-head">
+    <span class="eyebrow">Simple by Design</span>
+    <h2>How it works</h2>
+  </div>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="process-num">1</div>
+      <h3>Schedule</h3>
+      <p>Message us on Telegram or email to book your pickup window.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">2</div>
+      <h3>We Collect</h3>
+      <p>A driver picks up your laundry at your door, free of charge.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">3</div>
+      <h3>We Clean</h3>
+      <p>Sorted, washed or dry-cleaned, and quality-checked by hand.</p>
+    </div>
+    <div class="process-step">
+      <div class="process-num">4</div>
+      <h3>We Deliver</h3>
+      <p>Folded, pressed, and dropped back at your door — fresh and on time.</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="testimonials">
+  <div class="section-head">
+    <span class="eyebrow">Client Stories</span>
+    <h2>Trusted across Miami</h2>
+    <p>What our clients say after their first — and tenth — order.</p>
+  </div>
+  <div class="t-grid">
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">I run a small salon and Nexa handles all our towel laundry now. Always on time, always spotless.</p>
+      <div class="t-author">
+        <div class="t-avatar">DR</div>
+        <div><strong>Daniela R.</strong><span>Salon Owner, Brickell</span></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">The pickup and delivery alone changed my week. I haven't set foot in a laundromat in months.</p>
+      <div class="t-author">
+        <div class="t-avatar">JM</div>
+        <div><strong>Julian M.</strong><span>Resident, Coral Gables</span></div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="stars">★★★★★</div>
+      <p class="quote">My suits come back pressed perfectly every time. Better than the place I used for ten years.</p>
+      <div class="t-author">
+        <div class="t-avatar">AS</div>
+        <div><strong>Andre S.</strong><span>Client since 2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="section-head">
+    <span class="eyebrow">Get In Touch</span>
+    <h2>Book your pickup today</h2>
+    <p>Reach us directly — every message is answered by our team, not a bot.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-cards">
+      <a class="contact-card" href="mailto:miralbrad@gmail.com">
+        <div class="icon">✉</div>
+        <div><strong>Email Us</strong><span>miralbrad@gmail.com</span></div>
+      </a>
+      <a class="contact-card" href="https://t.me/+16452507786" target="_blank" rel="noopener">
+        <div class="icon">✈</div>
+        <div><strong>Message on Telegram</strong><span>+1 (645) 250-7786</span></div>
+      </a>
+      <div class="contact-card static">
+        <div class="icon">⚲</div>
+        <div><strong>Location</strong><span>Miami, USA</span></div>
+      </div>
+    </div>
+    <div class="hours-box">
+      <h3>Pickup & Delivery Hours</h3>
+      <div class="hours-row"><span>Monday – Friday</span><span>7:00 AM – 8:00 PM</span></div>
+      <div class="hours-row"><span>Saturday</span><span>8:00 AM – 6:00 PM</span></div>
+      <div class="hours-row"><span>Sunday</span><span>10:00 AM – 4:00 PM</span></div>
+      <div class="hours-row"><span>Rush Orders</span><span>Available daily</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="wrap" style="display:flex;justify-content:center;gap:60px;flex-wrap:wrap;text-align:center;">
+    <div><strong style="display:block;font-family:Georgia,serif;font-size:2.2rem;color:var(--navy);">24h</strong><span style="font-size:.85rem;color:var(--muted);letter-spacing:.3px;">Standard turnaround</span></div>
+    <div><strong style="display:block;font-family:Georgia,serif;font-size:2.2rem;color:var(--navy);">4.9★</strong><span style="font-size:.85rem;color:var(--muted);letter-spacing:.3px;">Average client rating</span></div>
+    <div><strong style="display:block;font-family:Georgia,serif;font-size:2.2rem;color:var(--navy);">100%</strong><span style="font-size:.85rem;color:var(--muted);letter-spacing:.3px;">Free pickup & delivery</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Nexa Laundry, Miami USA. All rights reserved. ·
+  <a href="mailto:miralbrad@gmail.com">miralbrad@gmail.com</a> ·
+  <a href="https://t.me/+16452507786" target="_blank" rel="noopener">Telegram</a></p>
+</footer>
+
+</body>
+</html>
